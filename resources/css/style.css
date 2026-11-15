@@ -369,11 +369,16 @@ p.section-subtitle {
     font-size: 2rem;
     cursor: pointer;
 }
-
 .modal-card-body .stars {
+    color: #000;
+    font-size: 1.5rem;
+}
+
+.modal-card-body .stars i{
     color: #fbbf24;
     font-size: 1.5rem;
     margin-bottom: 15px;
+    margin-right: 0.3rem;
 }
 
 .modal-card-body p {
