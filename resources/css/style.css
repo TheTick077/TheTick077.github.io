@@ -233,6 +233,165 @@ p.section-subtitle {
     flex-direction: column;
     align-items: center;
 }
+.reviews-section {
+    padding: 135px 0 120px 0;
+    background-color: var(--light-blue);
+    color: white;
+    border: 2px solid #757373;
+    text-align: center;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.review-card {
+    background: #f3f4f6;
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 13px;
+    height: 225px;
+    width: 310px;
+    white-space: normal;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.review-card .stars {
+    color: #000;
+}
+
+.review-card .stars i{
+    color: #fbbf24;
+    font-size: 0.8rem;
+    margin-right: 0.2rem;
+    margin-bottom: 10px;
+}
+
+.review-card p {
+    font-size: 0.95rem;
+    color: #757373;
+    font-style: italic;
+    margin-bottom: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.review-card h4 {
+    font-size: 0.9rem;
+    color: var(--light-blue);
+}
+
+.review-batch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin: 30px auto 0 auto;
+    box-sizing: border-box;
+}
+
+.review-batch-wrap {
+    overflow-x: hidden;
+    width: 100%;
+    flex-grow: 1;
+}
+
+.review-batch-cards {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    align-items: center;;
+}
+
+.carousel-section {
+    padding: 0;
+    background-color: #fff;
+    text-align: center;
+}
+.comparison-section {
+    padding: 60px 20px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.review-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.review-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.review-modal-content {
+    background: #fff;
+    color: var(--text-color);
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    height: 400px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+.review-modal-content p {
+    overflow-y: auto;
+    max-height: 33vh;
+}
+#click-to-expand {
+    color: var(--primary-dark);
+    padding-top: 0.6rem;
+}
+.review-modal-overlay.active .review-modal-content {
+    transform: scale(1);
+}
+
+.review-modal-close {
+    position: absolute;
+    top: 10px; right: 15px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.modal-card-body .stars {
+    color: #fbbf24;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.modal-card-body p {
+    font-size: 1.1rem;
+    color: #000;
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.modal-card-body h4 {
+    font-size: 1rem;
+    color: var(--light-blue);
+}
+
+.review-card {
+    cursor: pointer;
+}
 
 /*==========================
 PRICING SECTION STYLES
