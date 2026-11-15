@@ -302,15 +302,30 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
-// 6. Infinite Review Carousel Logic
-/* 6. Infinite Review Carousel Logic with Click-to-Expand Popup
-document.addEventListener("DOMContentLoaded", () => {
+// 6. Infinite Review Carousel Logic with Truncation & Popup Modal
+/*document.addEventListener("DOMContentLoaded", () => {
     const track = document.querySelector(".review-batch-cards");
     const viewport = document.querySelector(".review-batch-wrap");
     const leftBtn = document.getElementById("reviewSlideLeft");
     const rightBtn = document.getElementById("reviewSlideRight");
 
     if (!track || !viewport) return;
+
+    // --- TRUNCATE CARDS ON LOAD ---
+    const charLimit = 175; // Adjust this character limit if needed
+    const originalItems = Array.from(track.children);
+
+    originalItems.forEach(card => {
+        const p = card.querySelector("p");
+        if (p) {
+            const fullText = p.textContent.trim();
+            p.setAttribute("data-full-text", fullText); // Safely store full text
+            
+            if (fullText.length > charLimit) {
+                p.textContent = fullText.substring(0, charLimit) + "...";
+            }
+        }
+    });
 
     // Create a dynamic modal overlay element for the expanded popup
     const modal = document.createElement("div");
@@ -326,11 +341,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const modalBody = modal.querySelector(".modal-card-body");
     const closeBtn = modal.querySelector(".review-modal-close");
 
-    const originalItems = Array.from(track.children);
     const itemWidth = originalItems[0].offsetWidth;
     const gap = 20;
 
-    // Clone items multiple times on both ends to create a massive buffer
+    // Clone items multiple times on both ends to create a massive buffer (clones inherit truncation)
     for (let i = 0; i < 3; i++) {
         originalItems.forEach(item => {
             track.appendChild(item.cloneNode(true));
@@ -387,7 +401,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function resetTimer() {
         clearInterval(autoScrollTimer);
-        autoScrollTimer = setInterval(autoMoveRight, 1000);
+        autoScrollTimer = setInterval(autoMoveRight, 1500);
     }
 
     if ('onscrollend' in window) {
@@ -425,26 +439,32 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // PAUSE WHEN HOVERING OVER THE ENTIRE REVIEW VIEWPORT/CARDS AREA
+    // PAUSE WHEN HOVERING OVER THE ENTIRE REVIEW VIEWPORT
     viewport.addEventListener("mouseenter", () => clearInterval(autoScrollTimer));
     viewport.addEventListener("mouseleave", resetTimer);
 
-    // Non-hardcoded click handler: dynamically copies whatever card is clicked into the popup modal
+    // Uses your exact original modal injection method, then swaps in the full text
     track.addEventListener("click", (e) => {
         const clickedCard = e.target.closest(".review-card");
         if (!clickedCard) return;
 
-        // Pause the auto-scroll timer while reading the expanded review popup
         clearInterval(autoScrollTimer);
 
-        // Copy the inner content dynamically, no matter what the card says
+        // Keep your original sizing/markup injection
         modalBody.innerHTML = clickedCard.innerHTML;
+
+        // Restore the full un-truncated text inside the modal popup
+        const modalP = modalBody.querySelector("p");
+        if (modalP && modalP.hasAttribute("data-full-text")) {
+            modalP.textContent = modalP.getAttribute("data-full-text");
+        }
+
         modal.classList.add("active");
     });
 
     function closeModal() {
         modal.classList.remove("active");
-        resetTimer(); // Resume scrolling when closed
+        resetTimer();
     }
 
     closeBtn.addEventListener("click", closeModal);
